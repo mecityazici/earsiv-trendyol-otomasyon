@@ -59,3 +59,24 @@ Thumbs.db
 *.orig
 /.phpunit.cache/
 node_modules/
+
+# Musteri verisi tasiyabilecek export/dokuman formatlari
+# (app/tools/excel_to_json.py Trendyol siparis export'larini isliyor; bu dosyalar
+#  gercek ad-soyad, adres ve TCKN/VKN icerir)
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# Uzantisiz SSH ozel anahtarlari ve sertifika/htpasswd dosyalari
+id_rsa
+id_ed25519
+id_ecdsa
+*.crt
+*.cer
+*.der
+.htpasswd

@@ -25,11 +25,17 @@
     <div class="form-row">
         <div class="form-group">
             <label>API Key *</label>
-            <input type="password" name="tr_api_key" value="<?= htmlspecialchars($config['trendyol']['apiKey'] ?? '') ?>" required autocomplete="new-password">
+            <input type="password" name="tr_api_key" value="" autocomplete="new-password"
+                   placeholder="<?= !empty($config['trendyol']['apiKey']) ? '•••••••• (kayıtlı)' : 'API Key' ?>"
+                   <?= empty($config['trendyol']['apiKey']) ? 'required' : '' ?>>
+            <small style="color:#666;">Kayıtlı değeri korumak için boş bırak.</small>
         </div>
         <div class="form-group">
             <label>API Secret *</label>
-            <input type="password" name="tr_api_secret" value="<?= htmlspecialchars($config['trendyol']['apiSecret'] ?? '') ?>" required autocomplete="new-password">
+            <input type="password" name="tr_api_secret" value="" autocomplete="new-password"
+                   placeholder="<?= !empty($config['trendyol']['apiSecret']) ? '•••••••• (kayıtlı)' : 'API Secret' ?>"
+                   <?= empty($config['trendyol']['apiSecret']) ? 'required' : '' ?>>
+            <small style="color:#666;">Kayıtlı değeri korumak için boş bırak.</small>
         </div>
     </div>
 

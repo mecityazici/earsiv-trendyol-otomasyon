@@ -10,6 +10,20 @@ declare(strict_types=1);
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 
+/**
+ * Bot token URL yolunda taşındığı için Guzzle/PHP istisna mesajları tam istek
+ * URI'sini içerebiliyor (örn. "cURL error 28: ... for https://api.telegram.org/bot<TOKEN>/getUpdates").
+ * Bu metin hem admin panelinde ekrana basılıyor hem de cron log dosyasına yazılıyor;
+ * bu yüzden $error'a atanmadan ÖNCE kaynağında maskelenir.
+ */
+function telegramRedactToken(string $message, string $botToken = ''): string
+{
+    if ($botToken !== '') {
+        $message = str_replace($botToken, '***', $message);
+    }
+    return (string) preg_replace('#/bot\d{6,}:[A-Za-z0-9_\-]{20,}#', '/bot***', $message);
+}
+
 function telegramApiCall(string $botToken, string $method, array $params = [], ?string &$error = null): ?array
 {
     if ($botToken === '') {
@@ -30,7 +44,7 @@ function telegramApiCall(string $botToken, string $method, array $params = [], ?
         $body = (string) $response->getBody();
         $data = json_decode($body, true);
         if (!is_array($data)) {
-            $error = 'Telegram yanıtı çözümlenemedi: ' . substr($body, 0, 200);
+            $error = 'Telegram yanıtı çözümlenemedi: ' . telegramRedactToken(substr($body, 0, 200), $botToken);
             return null;
         }
         if (empty($data['ok'])) {
@@ -39,10 +53,10 @@ function telegramApiCall(string $botToken, string $method, array $params = [], ?
         }
         return $data;
     } catch (GuzzleException $e) {
-        $error = 'HTTP hatası: ' . $e->getMessage();
+        $error = 'HTTP hatası: ' . telegramRedactToken($e->getMessage(), $botToken);
         return null;
     } catch (Throwable $e) {
-        $error = 'Beklenmeyen hata: ' . $e->getMessage();
+        $error = 'Beklenmeyen hata: ' . telegramRedactToken($e->getMessage(), $botToken);
         return null;
     }
 }

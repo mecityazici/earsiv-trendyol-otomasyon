@@ -3396,8 +3396,8 @@ function findHeadlessBrowserExe(): ?string
  *
  * Endpoint URL ve auth token config.local.php'de tanımlı:
  *   'pdf_service' => [
- *       'url' => 'https://earsiv.gemdtek.com/pdf-service/',
- *       'token' => 'long_random_secret',
+ *       'url' => 'https://pdf-servisi.example/render',
+ *       'token' => 'SERVIS_ERISIM_ANAHTARI',
  *   ]
  */
 function renderHtmlWithPdfService(string $htmlPath, string $destPdfPath, ?string &$error = null): bool

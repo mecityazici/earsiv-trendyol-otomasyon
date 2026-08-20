@@ -92,15 +92,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'do_logout') {
 // Trendyol ayarları kaydet
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'trendyol_save') {
     $trendyolSellerId = trim((string) ($_POST['tr_seller_id'] ?? ''));
+    $trendyolPrev = $config['trendyol'] ?? [];
+    $trendyolApiKey = trim((string) ($_POST['tr_api_key'] ?? ''));
+    $trendyolApiSecret = trim((string) ($_POST['tr_api_secret'] ?? ''));
+
+    // Form artık anahtarları HTML'e geri basmıyor; boş gelen alan "değiştirme"
+    // demektir ve kayıtlı değer korunur (gib_save ile aynı davranış).
+    if ($trendyolApiKey === '') {
+        $trendyolApiKey = (string) ($trendyolPrev['apiKey'] ?? '');
+    }
+    if ($trendyolApiSecret === '') {
+        $trendyolApiSecret = (string) ($trendyolPrev['apiSecret'] ?? '');
+    }
+
     $config['trendyol'] = [
         'baseUrl' => trim((string) ($_POST['tr_base_url'] ?? $config['trendyol']['baseUrl'])),
         'sellerId' => $trendyolSellerId,
-        'apiKey' => trim((string) ($_POST['tr_api_key'] ?? '')),
-        'apiSecret' => trim((string) ($_POST['tr_api_secret'] ?? '')),
+        'apiKey' => $trendyolApiKey,
+        'apiSecret' => $trendyolApiSecret,
         'userAgent' => trendyolNormalizeUserAgent($trendyolSellerId, $_POST['tr_user_agent'] ?? ''),
     ];
     $saveError = null;
-    if (saveTrendyolConfig($dbConfig, $config['trendyol'], $saveError)) {
+    if ($trendyolApiKey === '' || $trendyolApiSecret === '') {
+        $message = 'Trendyol API Key ve API Secret zorunludur.';
+        $messageType = 'error';
+    } elseif (saveTrendyolConfig($dbConfig, $config['trendyol'], $saveError)) {
         $message = 'Trendyol ayarları kaydedildi.';
         $messageType = 'success';
     } else {
@@ -2120,8 +2136,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'automation_save_config
         $selectedStatuses = $_POST['auto_order_statuses'] ?? ['Delivered'];
         $selectedStatuses = automationNormalizeTrendyolInvoiceStatuses($selectedStatuses);
         $lookbackDays = max(1, min(14, (int) ($_POST['auto_lookback_days'] ?? 14)));
-        $newBotToken = trim((string) ($_POST['auto_bot_token'] ?? ''));
+        $submittedBotToken = trim((string) ($_POST['auto_bot_token'] ?? ''));
         $existingBotToken = trim((string) ($existing['bot_token'] ?? ''));
+        // Form artık token'ı HTML'e geri basmıyor; boş gelen alan "değiştirme"
+        // demektir ve kayıtlı token korunur (gib_save ile aynı davranış).
+        $newBotToken = $submittedBotToken !== '' ? $submittedBotToken : $existingBotToken;
         // Telegram update IDs belong to a bot account. Carrying an old bot's
         // offset to a new token can skip that new bot's pending updates.
         $lastTelegramUpdateId = hash_equals($existingBotToken, $newBotToken)
@@ -2681,7 +2700,7 @@ function sanitizeCronOutput(string $output): string
     $output = preg_replace('/Bearer\s+[A-Za-z0-9._\-=+\/]+/i', 'Bearer ***', $output);
     $output = preg_replace('/Basic\s+[A-Za-z0-9+\/=]+/i', 'Basic ***', $output);
     // URL'lerdeki Telegram bot token'ları (https://api.telegram.org/bot{TOKEN}/...)
-    $output = preg_replace('#/bot\d{8,}:[A-Za-z0-9_\-]{20,}/#', '/bot***/', $output);
+    $output = preg_replace('#/bot\d{6,}:[A-Za-z0-9_\-]{20,}#', '/bot***', $output);
     // GİB session token'ları (URL içinde token= query param)
     $output = preg_replace('/([?&]token=)[A-Za-z0-9]{20,}/i', '$1***', $output);
     return $output;

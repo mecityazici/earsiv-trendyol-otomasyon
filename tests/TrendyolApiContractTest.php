@@ -135,41 +135,41 @@ final class TrendyolApiContractTest extends TestCase
 
     public function testRateLimitBucketSeparatesSellerEnvironmentAndService(): void
     {
-        $base = trendyolRateLimitBucketKey('https://apigw.trendyol.com', '572686', 'shipment-packages-read');
+        $base = trendyolRateLimitBucketKey('https://apigw.trendyol.com', '100001', 'shipment-packages-read');
 
         $this->assertSame(
             $base,
-            trendyolRateLimitBucketKey('https://APIGW.TRENDYOL.COM/', '572686', 'shipment-packages-read')
+            trendyolRateLimitBucketKey('https://APIGW.TRENDYOL.COM/', '100001', 'shipment-packages-read')
         );
         $this->assertNotSame(
             $base,
-            trendyolRateLimitBucketKey('https://stageapigw.trendyol.com', '572686', 'shipment-packages-read')
+            trendyolRateLimitBucketKey('https://stageapigw.trendyol.com', '100001', 'shipment-packages-read')
         );
         $this->assertNotSame(
             $base,
-            trendyolRateLimitBucketKey('https://apigw.trendyol.com', '572687', 'shipment-packages-read')
+            trendyolRateLimitBucketKey('https://apigw.trendyol.com', '100002', 'shipment-packages-read')
         );
         $this->assertNotSame(
             $base,
-            trendyolRateLimitBucketKey('https://apigw.trendyol.com', '572686', 'invoice-upload')
+            trendyolRateLimitBucketKey('https://apigw.trendyol.com', '100001', 'invoice-upload')
         );
     }
 
     public function testUserAgentFallsBackToOfficialSelfIntegrationFormat(): void
     {
         $this->assertSame('', trendyolNormalizeUserAgent('', 'SelfIntegration'));
-        $this->assertSame('572686 - Acme1', trendyolNormalizeUserAgent('572686', '572686 - Acme1'));
+        $this->assertSame('100001 - Acme1', trendyolNormalizeUserAgent('100001', '100001 - Acme1'));
         $this->assertSame(
-            '572686 - SelfIntegration',
-            trendyolNormalizeUserAgent('572686', '572686 - mail@example.com')
+            '100001 - SelfIntegration',
+            trendyolNormalizeUserAgent('100001', '100001 - mail@example.com')
         );
         $this->assertSame(
-            '572686 - SelfIntegration',
-            trendyolNormalizeUserAgent('572686', '999999 - SelfIntegration')
+            '100001 - SelfIntegration',
+            trendyolNormalizeUserAgent('100001', '999999 - SelfIntegration')
         );
         $this->assertSame(
-            '572686 - SelfIntegration',
-            trendyolNormalizeUserAgent('572686', ['invalid'])
+            '100001 - SelfIntegration',
+            trendyolNormalizeUserAgent('100001', ['invalid'])
         );
     }
 

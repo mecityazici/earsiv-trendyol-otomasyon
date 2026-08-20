@@ -77,9 +77,9 @@ if (!empty($autoCfg['bot_token'])) {
     <div class="form-row">
         <div class="form-group">
             <label>Telegram Bot Token *</label>
-            <input type="password" name="auto_bot_token" value="<?= htmlspecialchars($autoCfg['bot_token'] ?? '') ?>"
-                   autocomplete="new-password" placeholder="123456789:AA-NOT-A-REAL-TOKEN">
-            <small style="color:#666;display:block;margin-top:4px;">@BotFather'dan /newbot ile alınır</small>
+            <input type="password" name="auto_bot_token" value="" autocomplete="new-password"
+                   placeholder="<?= !empty($autoCfg['bot_token']) ? '•••••••• (kayıtlı)' : '123456789:AA-NOT-A-REAL-TOKEN' ?>">
+            <small style="color:#666;display:block;margin-top:4px;">@BotFather'dan /newbot ile alınır — kayıtlı token'ı korumak için boş bırak.</small>
         </div>
         <div class="form-group">
             <label>Chat ID(ler) *  <small style="font-weight:normal;color:#666;">— virgülle ayır birden fazla için</small></label>
