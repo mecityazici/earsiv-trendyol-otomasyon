@@ -1,0 +1,49 @@
+{
+    "name": "mecityazici/earsiv-trendyol-otomasyon",
+    "description": "PHP/MySQL panel for GİB e-Arşiv, Trendyol seller API, and Telegram invoice automation.",
+    "keywords": [
+        "gib",
+        "earşiv",
+        "efatura",
+        "e fatura",
+        "e arşiv",
+        "trendyol",
+        "telegram",
+        "internet vergi dairesi"
+    ],
+    "homepage": "https://github.com/mecityazici/earsiv-trendyol-otomasyon",
+    "license": "MIT",
+    "require": {
+        "php": "^8.1",
+        "guzzlehttp/guzzle": "^7.5",
+        "ramsey/uuid": "^4.5",
+        "kwn/number-to-words": "^2.6",
+        "dompdf/dompdf": "^3.1",
+        "mpdf/mpdf": "^8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "11.5.50"
+    },
+    "autoload": {
+        "files": [
+            "src/Utils/Helpers.php"
+        ],
+        "psr-4": {
+            "Mlevent\\Fatura\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Mecit"
+        },
+        {
+            "name": "mlevent",
+            "email": "ghergedan@gmail.com"
+        }
+    ],
+    "scripts": {
+        "test": "phpunit --debug"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

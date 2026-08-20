@@ -1,0 +1,23 @@
+# Bu dosyayı uygulamanın Nginx `server {}` bloğu içinden include edin.
+# Örnek: include /var/www/fatura/config/nginx-security.conf.example;
+
+autoindex off;
+
+# Uygulama kaynakları, çalışma zamanı belgeleri ve geliştirme araçları.
+location ~* ^/(?:app|bin|config|cron|vendor|examples|tests|src|pages|views|downloads|downloads_.*|backup|backups|backup_.*|storage|tmp|tmp_.*)(?:/|$) {
+    return 404;
+}
+
+# Gizli dosyalar; ACME doğrulama klasörü hariç.
+location ~ (^|/)\.(?!well-known(?:/|$)) {
+    return 404;
+}
+
+# Dump, anahtar, log, metadata ve yedek dosyaları.
+location ~* \.(?:sql(?:\.gz)?|dump|sqlite3?|db|log|md|lock|xml|ya?ml|env|key|pem|p12|pfx|ini|bak|backup|swp|orig|example|phar|sh|conf|config|inc)$ {
+    return 404;
+}
+
+location ~* ^/(?:README|LICENSE|CHANGELOG|composer\.|package\.|phpunit\.|test_|debug_|backup[._-]|dump[._-]|deploy\.log|cron_) {
+    return 404;
+}

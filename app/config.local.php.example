@@ -1,0 +1,35 @@
+<?php
+/**
+ * Sunucu-spesifik ayar dosyasi.
+ *
+ * Kullanim:
+ *   1. Bu dosyayi kopyala: cp app/config.local.php.example app/config.local.php
+ *   2. Asagidaki degerleri sunucunun MySQL bilgileriyle doldur.
+ *   3. app/config.local.php git ile takip EDILMEZ (.gitignore'da).
+ *
+ * Bootstrap.php bu dosyay otomatik yukler, varsayilan degerleri override eder.
+ */
+return [
+    // Hassas DB alanlarini sifrelemek icin uygulama sirri (uretimde kuvvetle onerilir).
+    // Alternatif olarak FATURA_APP_SECRET ortam degiskeni kullanilabilir.
+    // Tanimli degilse geriye uyumluluk nedeniyle duz metin davranisi devam eder ve
+    // bin/security-doctor.php uyari verir. Uretimde sabit ve yedekli tut:
+    // php -r "echo bin2hex(random_bytes(32));"
+    // Anahtari sonradan kaybetmek, sifreli kayitlarin okunamamasina neden olur.
+    // 'app_secret' => 'rastgele_64_karakter_hex',
+
+    'db' => [
+        'host' => 'localhost',
+        'port' => 3306,
+        'database' => 'youruser_DBNAME',   // cPanel: youruser_xxx
+        'username' => 'youruser_DBUSER',   // cPanel: youruser_xxx
+        'password' => 'GUVENLI_PAROLA',
+    ],
+
+    // GitHub webhook auto-deploy secret. Bos birakirsan deploy.php devre disi.
+    // Olusturmak icin: openssl rand -hex 32  ya da php -r 'echo bin2hex(random_bytes(32));'
+    // 'deploy_secret' => 'rastgele_64_karakter_hex',
+
+    // Development modu: PHP hatalari ekrana basilir. Prod'da false birak.
+    // 'debug' => false,
+];

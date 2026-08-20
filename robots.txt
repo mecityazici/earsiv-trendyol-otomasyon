@@ -1,0 +1,3 @@
+# Bu site iç fatura otomasyonu için — search engine'lar tarayamasın
+User-agent: *
+Disallow: /

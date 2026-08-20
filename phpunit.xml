@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit backupGlobals="true" bootstrap="vendor/autoload.php" colors="true" failOnRisky="true" failOnWarning="true" processIsolation="false" stopOnError="false" stopOnFailure="false" cacheResult="false" cacheDirectory=".phpunit.cache" backupStaticProperties="false">
+  <testsuite name="Unit Test">
+    <directory>tests</directory>
+  </testsuite>
+  <groups>
+    <exclude>
+      <group>integration</group>
+      <group>external</group>
+    </exclude>
+  </groups>
+</phpunit>

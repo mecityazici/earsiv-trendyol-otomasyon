@@ -1,0 +1,42 @@
+# ==========================================================================
+# Security: hassas dosya/klasörlere doğrudan web erişimini engelle
+# Apache 2.4+ syntax (cPanel default)
+# ==========================================================================
+
+RewriteEngine On
+
+# Hassas klasörlere doğrudan HTTP erişimi engelle
+# (PHP internal include/file_get_contents'ları etkilenmez — bunlar OS-level read'tir.)
+# downloads/ ve downloads_*, backup*, tmp* sibling/varyantları da engellendi.
+# PDF görüntülemek için ?action=download_pdf&uuid=... auth-gated endpoint kullanılır.
+RewriteRule ^(\.git|app|bin|config|cron|vendor|examples|tests|src|pages|views|downloads|downloads_.*|backup|backups|backup_.*|storage|tmp|tmp_.*|\.well-known/internal)(/|$) - [F,L,NC]
+
+# Tüm gizli dosya/klasörler; yalnız ACME doğrulaması için .well-known açık kalır.
+RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,L,NC]
+
+# Hassas uzantılar
+<FilesMatch "(?i)\.(sql(?:\.gz)?|dump|sqlite3?|db|log|md|lock|xml|yml|yaml|env|key|pem|p12|pfx|ini|bak|backup|swp|orig|example|phar|sh|conf|config|inc)$">
+    Require all denied
+</FilesMatch>
+
+# Hassas dosya prefix/isimleri (composer.json, README, debug_*, test_*, vb.)
+<FilesMatch "(?i)^(README|LICENSE|CHANGELOG|composer\.|package\.|phpunit\.|test_|debug_|backup[._-]|dump[._-]|deploy\.log|cron_)">
+    Require all denied
+</FilesMatch>
+
+# robots.txt için açık erişim (search engine için)
+<Files "robots.txt">
+    Require all granted
+</Files>
+
+# Index dosyası
+DirectoryIndex index.php
+
+# Directory listing kapalı
+Options -Indexes -MultiViews
+
+# Defense in depth: PHP error display off (zaten bootstrap.php'de yapıyoruz)
+php_flag display_errors off
+
+# Defense in depth: server signature off
+ServerSignature Off

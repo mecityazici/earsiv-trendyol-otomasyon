@@ -1,0 +1,30 @@
+{
+  "content": [
+    {
+      "shipmentPackageId": 987654321001,
+      "orderNumber": "2026-COMPAT-1",
+      "packageTotalPrice": 459.8,
+      "packageGrossAmount": 500.0,
+      "grossAmount": 1.0,
+      "totalPrice": 2.0,
+      "currencyCode": "TRY",
+      "lines": [
+        {
+          "id": 101,
+          "productName": "Guncel alanli urun",
+          "quantity": 2,
+          "lineUnitPrice": 229.9,
+          "lineGrossAmount": 459.8,
+          "amount": 1.0,
+          "price": 2.0,
+          "vatRate": 20
+        }
+      ]
+    }
+  ],
+  "page": 0,
+  "size": 200,
+  "totalPages": 1,
+  "totalElements": 1,
+  "last": true
+}

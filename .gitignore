@@ -1,0 +1,61 @@
+# Composer dependencies (sunucuda `composer install` ile kurulur)
+/vendor/
+composer.phar
+
+# Çalışma zamanı klasörleri (her ortamda farklı/hassas içerik tutar)
+/downloads/*
+!/downloads/.gitkeep
+/app/storage/*
+!/app/storage/.gitkeep
+
+# Log dosyaları
+*.log
+deploy.log
+
+# Hassas / yerel
+.env
+.env.local
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+app/config.local.php
+app/config.local.*
+!app/config.local.php.example
+
+# DB dump'lar — KESİNLİKLE git'e gitmesin
+*.sql
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+*.backup
+*.backup.*
+
+# Test/debug dosyaları
+debug_*.php
+test_*.html
+test_*.pdf
+test_*.json
+
+# IDE / OS
+.vscode/
+.idea/
+.cursor/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Geçici
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+/.phpunit.cache/
+node_modules/
