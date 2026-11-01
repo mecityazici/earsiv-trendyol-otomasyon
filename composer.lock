@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "72b46115993e5ffd4ac34eea44ddd131",
+    "content-hash": "e08614ae25659f8c551bc869c9c6cdd7",
     "packages": [
         {
             "name": "brick/math",
@@ -554,23 +554,23 @@
         },
         {
             "name": "kwn/number-to-words",
-            "version": "2.10.0",
+            "version": "3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kwn/number-to-words.git",
-                "reference": "2144ba025d9f6f0ff850049fa43ba3bf47220460"
+                "reference": "d29174220281e9f80fda1e32c822cd2395f89974"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kwn/number-to-words/zipball/2144ba025d9f6f0ff850049fa43ba3bf47220460",
-                "reference": "2144ba025d9f6f0ff850049fa43ba3bf47220460",
+                "url": "https://api.github.com/repos/kwn/number-to-words/zipball/d29174220281e9f80fda1e32c822cd2395f89974",
+                "reference": "d29174220281e9f80fda1e32c822cd2395f89974",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.4"
+                "php": ">=8.2"
             },
             "require-dev": {
-                "phpunit/phpunit": "^9.6",
+                "phpunit/phpunit": "^11.5.55",
                 "squizlabs/php_codesniffer": "^3.7.2"
             },
             "type": "library",
@@ -601,9 +601,9 @@
             ],
             "support": {
                 "issues": "https://github.com/kwn/number-to-words/issues",
-                "source": "https://github.com/kwn/number-to-words/tree/2.10.0"
+                "source": "https://github.com/kwn/number-to-words/tree/3.0.1"
             },
-            "time": "2024-09-18T20:08:07+00:00"
+            "time": "2026-07-13T19:20:14+00:00"
         },
         {
             "name": "masterminds/html5",
